@@ -14,7 +14,6 @@ export default defineConfig([
   {
     ...js.configs.recommended,
     files: ['**/*.js'],
-    ignores: ['examples/**/src/*.js'],
     languageOptions: {
       ...languageOptions,
       sourceType: 'commonjs'

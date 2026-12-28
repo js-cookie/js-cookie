@@ -7,7 +7,6 @@ on:
       - '.github/**'
       - '!.github/workflows/ci.yml'
       - '.vscode/**'
-      - 'examples/**'
       - '**.md'
       - .gitignore
       - .release-it.json
