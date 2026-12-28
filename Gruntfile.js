@@ -40,12 +40,7 @@ const config = {
     tasks: 'default'
   },
   compare_size: {
-    files: [
-      'dist/js.cookie.mjs',
-      'dist/js.cookie.min.mjs',
-      'dist/js.cookie.js',
-      'dist/js.cookie.min.js'
-    ],
+    files: ['dist/js.cookie.mjs', 'dist/js.cookie.min.mjs'],
     options: {
       compress: {
         gz: (fileContents) => require('gzip-js').zip(fileContents, {}).length
