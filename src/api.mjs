@@ -22,7 +22,7 @@ function init(converter, defaultAttributes) {
 
     var stringifiedAttributes = ''
     for (var attributeName in attributes) {
-      if (!attributes[attributeName]) {
+      if (!attributes[attributeName] || attributeName.indexOf(';') >= 0) {
         continue
       }
 

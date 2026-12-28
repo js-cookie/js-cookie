@@ -440,7 +440,16 @@ QUnit.test(
         customAttribute: 'value;;remove_this'
       }),
       'c=v; path=/; domain=site.com; customAttribute=value',
-      'should not allow semicolon in a cookie attribute'
+      'should not allow semicolon in a cookie attribute value'
+    )
+    assert.strictEqual(
+      Cookies.set('c', 'v', {
+        'samesite=none; domain=evil.com; foo': 'bar',
+        'samesite=none; domain=evil.com; bar': true,
+        'domain; x=y': 'evil.com'
+      }),
+      'c=v; path=/',
+      'should protect against attribute injection via attribute name'
     )
   }
 )
