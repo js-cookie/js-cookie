@@ -2,14 +2,10 @@
   "name": "js-cookie",
   "version": "3.0.8",
   "description": "A simple, lightweight JavaScript API for handling cookies",
-  "browser": "dist/js.cookie.js",
   "module": "dist/js.cookie.mjs",
-  "unpkg": "dist/js.cookie.min.js",
-  "jsdelivr": "dist/js.cookie.min.js",
   "exports": {
     ".": {
-      "import": "./dist/js.cookie.mjs",
-      "require": "./dist/js.cookie.js"
+      "import": "./dist/js.cookie.mjs"
     },
     "./package.json": "./package.json"
   },
@@ -20,8 +16,6 @@
     "cookie",
     "cookies",
     "browser",
-    "amd",
-    "commonjs",
     "client",
     "js-cookie"
   ],
@@ -40,7 +34,6 @@
     "url": "git://github.com/js-cookie/js-cookie.git"
   },
   "files": [
-    "index.js",
     "dist/**/*"
   ],
   "author": "Klaus Hartl",
