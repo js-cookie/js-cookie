@@ -1,5 +1,8 @@
-const { Builder } = require('selenium-webdriver')
-const { BrowserStackSdk } = require('browserstack-node-sdk')
+import selenium from 'selenium-webdriver'
+import browserstack from 'browserstack-node-sdk'
+
+const { Builder } = selenium
+const { BrowserStackSdk } = browserstack
 
 const TEST_URL = 'http://localhost:9998/test'
 const TEST_TIMEOUT_MS = 5 * 60 * 1000

@@ -1,4 +1,6 @@
-/* global Cookies, QUnit, lifecycle, quoted */
+/* global QUnit, lifecycle, quoted */
+
+import Cookies from '../dist/js.cookie.min.mjs'
 
 QUnit.module('setup', lifecycle)
 
@@ -41,40 +43,56 @@ QUnit.test('api instance with attributes', function (assert) {
   // Create a new instance so we don't affect remaining tests...
   var api = Cookies.withAttributes({ path: '/' })
 
-  delete api.attributes
-  assert.ok(api.attributes, "won't allow to delete property")
-
-  api.attributes = {}
-  assert.ok(api.attributes.path, "won't allow to reassign property")
-
-  api.attributes.path = '/foo'
-  assert.equal(
-    api.attributes.path,
-    '/',
+  assert.throws(
+    () => {
+      delete api.attributes
+    },
+    TypeError,
+    "won't allow to delete property"
+  )
+  assert.throws(
+    () => {
+      api.attributes = {}
+    },
+    TypeError,
+    "won't allow to reassign property"
+  )
+  assert.throws(
+    () => {
+      api.attributes.path = '/foo'
+    },
+    TypeError,
     "won't allow to reassign contained properties"
   )
 })
 
 QUnit.test('api instance with converter', function (assert) {
-  var readConverter = function (value) {
-    return value.toUpperCase()
-  }
-
   // Create a new instance so we don't affect remaining tests...
   var api = Cookies.withConverter({
-    read: readConverter
+    read: function (value) {
+      return value.toUpperCase()
+    }
   })
 
-  delete api.converter
-  assert.ok(api.converter, "won't allow to delete property")
-
-  api.converter = {}
-  assert.ok(api.converter.read, "won't allow to reassign property")
-
-  api.converter.read = function () {}
-  assert.equal(
-    api.converter.read.toString(),
-    readConverter.toString(),
+  assert.throws(
+    () => {
+      delete api.converter
+    },
+    TypeError,
+    "won't allow to delete property"
+  )
+  assert.throws(
+    () => {
+      api.converter = {}
+    },
+    TypeError,
+    "won't allow to reassign property"
+  )
+  assert.throws(
+    () => {
+      api.converter.read = function () {}
+    },
+    TypeError,
     "won't allow to reassign contained properties"
   )
 })
@@ -595,17 +613,3 @@ QUnit.test(
     )
   }
 )
-
-QUnit.module('noConflict', lifecycle)
-
-QUnit.test('do not conflict with existent globals', function (assert) {
-  var Cookies = window.Cookies.noConflict()
-  Cookies.set('c', 'v')
-  assert.strictEqual(Cookies.get('c'), 'v', 'should work correctly')
-  assert.strictEqual(
-    window.Cookies,
-    'existent global',
-    'should restore the original global'
-  )
-  window.Cookies = Cookies
-})

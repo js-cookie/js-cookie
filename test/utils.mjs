@@ -1,4 +1,4 @@
-/* global Cookies */
+import Cookies from '../dist/js.cookie.min.mjs'
 
 window.lifecycle = {
   afterEach: function () {
