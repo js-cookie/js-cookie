@@ -22,7 +22,7 @@ function init(converter, defaultAttributes) {
 
     var stringifiedAttributes = ''
     for (var attributeName in attributes) {
-      if (!attributes[attributeName] || attributeName.indexOf(';') >= 0) {
+      if (!attributes[attributeName] || attributeName.includes(';')) {
         continue
       }
 
@@ -75,9 +75,9 @@ function init(converter, defaultAttributes) {
 
   return Object.create(
     {
-      set: set,
-      get: get,
-      remove: function (name, attributes) {
+      set,
+      get,
+      remove(name, attributes) {
         set(
           name,
           '',
@@ -86,10 +86,10 @@ function init(converter, defaultAttributes) {
           })
         )
       },
-      withAttributes: function (attributes) {
+      withAttributes(attributes) {
         return init(this.converter, assign({}, this.attributes, attributes))
       },
-      withConverter: function (converter) {
+      withConverter(converter) {
         return init(assign({}, this.converter, converter), this.attributes)
       }
     },

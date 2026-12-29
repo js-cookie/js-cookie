@@ -1,5 +1,6 @@
 /* global QUnit */
-const Cookies = require('../dist/js.cookie.min.js')
+
+import Cookies from '../dist/js.cookie.min.mjs'
 
 QUnit.test('api', (assert) => {
   assert.ok(Cookies.get, 'get() expected to be defined')

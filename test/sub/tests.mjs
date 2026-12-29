@@ -1,4 +1,6 @@
-/* global Cookies, QUnit, lifecycle */
+/* global QUnit, lifecycle */
+
+import Cookies from '../../dist/js.cookie.min.mjs'
 
 QUnit.module('read', lifecycle)
 

@@ -10,7 +10,6 @@ A simple, lightweight JavaScript API for handling cookies, client-side.
 - Accepts [any](#encoding) character
 - [Heavily](test) tested
 - No dependency
-- Supports both ES and AMD/CommonJS modules
 - [RFC 6265](https://tools.ietf.org/html/rfc6265) compliant
 - Useful [Wiki](https://github.com/js-cookie/js-cookie/wiki)
 - Enable [custom encoding/decoding](#converters)
@@ -27,13 +26,19 @@ A simple, lightweight JavaScript API for handling cookies, client-side.
 npm i js-cookie
 ```
 
-The npm package has a `module` field pointing to an ES module variant of the library, mainly to provide support for ES module aware bundlers, whereas its `browser` field points to an UMD module for full backward compatibility.
-
-_Not all browsers support ES modules natively yet_. For this reason the npm package/release provides both the ES and UMD module variant and you may want to include the ES module along with the UMD fallback to account for this:
-
 ### CDN
 
-Alternatively, include js-cookie via [jsDelivr CDN](https://www.jsdelivr.com/package/npm/js-cookie).
+Import js-cookie from jsDelivr in a module script:
+
+```html
+<script type="module">
+  import Cookies from 'https://cdn.jsdelivr.net/npm/js-cookie@4/dist/js.cookie.min.mjs'
+
+  Cookies.set('name', 'value')
+</script>
+```
+
+Cookies is local to the module; this does not create `window.Cookies`.
 
 ## Basic Usage
 
@@ -41,8 +46,6 @@ Import the library:
 
 ```javascript
 import Cookies from 'js-cookie'
-// or
-const Cookies = require('js-cookie')
 ```
 
 Create a cookie, valid across the entire site:
@@ -107,18 +110,6 @@ Cookies.remove('name', { path: '', domain: '.yourdomain.com', secure: true })
 ```
 
 _Note: Removing a nonexistent cookie neither raises any exception nor returns any value._
-
-## Namespace conflicts
-
-If there is any danger of a conflict with the namespace `Cookies`, the `noConflict` method will allow you to define a new namespace and preserve the original one. This is especially useful when running the script on third party sites e.g. as part of a widget or SDK.
-
-```javascript
-// Assign the js-cookie api to a different variable and restore the original "window.Cookies"
-var Cookies2 = Cookies.noConflict()
-Cookies2.set('name', 'value')
-```
-
-_Note: The `.noConflict` method is not necessary when using AMD or CommonJS, thus it is not exposed in those environments._
 
 ## Encoding
 
