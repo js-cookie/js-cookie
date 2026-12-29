@@ -12,6 +12,7 @@ on:
       - .gitignore
       - .release-it.json
   pull_request: *trigger
+  workflow_dispatch:
   schedule:
     - cron: '0 0 1 * *' # Every month
 
