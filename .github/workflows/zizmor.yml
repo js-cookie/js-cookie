@@ -1,10 +1,11 @@
 name: GitHub Actions Security Analysis with zizmor 🌈
 
 on:
-  push:
-    branches: ['main']
-  pull_request:
-    branches: ['**']
+  push: &trigger
+    branches: [main]
+    paths:
+      - '.github/**/*.yml'
+  pull_request: *trigger
 
 permissions: {}
 
